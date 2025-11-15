@@ -1,0 +1,129 @@
+<mvc:View
+    controllerName="z00165ws25.z00165ws25indassignment.controller.TicketList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="TicketList"
+        title="Tickets"
+    >
+        <headerContent>
+            <Button
+                id="createButton"
+                icon="sap-icon://add"
+                text="Create"
+                press=".onOpenCreateDialog"
+            />
+            <Button
+                id="filterButton"
+                icon="sap-icon://filter"
+                text="Filter"
+                press=".onOpenFilterDialog"
+            />
+            <Button
+                id="refreshButton"
+                icon="sap-icon://refresh"
+                press=".onRefresh"
+            />
+            <Button
+                id="assignmentsButton"
+                type="Emphasized"
+                icon="sap-icon://task"
+                text="Assignments"
+                press=".onNavAssignments"
+            />
+        </headerContent>
+        <content>
+            <Table
+                id="tblTickets"
+                mode="SingleSelectMaster"
+                items="{
+          path: '/Ticket',
+          parameters: { expand: 'to_Assignments' }
+        }"
+                itemPress=".onPress"
+            >
+                <columns>
+                    <Column id="columnTicket">
+                        <Text
+                            id="textColumnTicket"
+                            text="Ticket"
+                        />
+                    </Column>
+                    <Column id="columnAsset">
+                        <Text
+                            id="textColumnAsset"
+                            text="Asset"
+                        />
+                    </Column>
+                    <Column id="columnLocation">
+                        <Text text="Location" />
+                    </Column>
+                    <Column id="columnDescription">
+                        <Text
+                            id="textColumnDescription"
+                            text="Description"
+                        />
+                    </Column>
+                    <Column id="columnPriority">
+                        <Text
+                            id="textColumnPriority"
+                            text="Priority"
+                        />
+                    </Column>
+                    <Column id="columnStatus">
+                        <Text
+                            id="textColumnStatus"
+                            text="Status"
+                        />
+                    </Column>
+                    <Column id="columnRequiredHours">
+                        <Text
+                            id="textColumnRequiredHours"
+                            text="Required Hours"
+                        />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        id="listItem"
+                        type="Active"
+                        press=".onPress"
+                    >
+                        <cells>
+                            <ObjectIdentifier
+                                id="objectIdentifierTicket"
+                                title="{TicketID}"
+                            />
+                            <Text
+                                id="textAssetID"
+                                text="{AssetName}"
+                            />
+                            <Text
+                                id="textLocation"
+                                text="{ path: 'AssetID', formatter: '.fmtLocation' }"
+                            />
+                            <Text
+                                id="textDescription"
+                                text="{Description}"
+                            />
+                            <Text
+                                id="textPriority"
+                                text="{Priority}"
+                            />
+                            <Text
+                                id="textStatus"
+                                text="{Status}"
+                            />
+                            <Text
+                                id="textRequiredHours"
+                                text="{path:'RequiredHours'}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

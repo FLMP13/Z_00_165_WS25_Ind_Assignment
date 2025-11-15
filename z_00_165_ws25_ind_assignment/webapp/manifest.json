@@ -1,0 +1,182 @@
+{
+  "_version": "1.48.0",
+  "sap.app": {
+    "id": "z00165ws25.z00165ws25indassignment",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.1",
+      "toolsId": "d87bb73e-4875-47c2-b6b8-0e033b7a814a"
+    },
+    "dataSources": {
+      "Z_00_165_WS25_UI_O2_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='Z_00_165_WS25_UI_O2_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/Z_00_165_WS25_UI_O2_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/Z_00_165_WS25_UI_O2/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "Z_00_165_WS25_UI_O2_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.108.33",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.comp": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "z00165ws25.z00165ws25indassignment.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "useBatch": true,
+          "refreshAfterChange": true,
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline"
+        },
+        "type": "sap.ui.model.odata.v2.ODataModel"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "z00165ws25.z00165ws25indassignment.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "async": true,
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "Tickets",
+          "pattern": "",
+          "target": [
+            "TicketList"
+          ]
+        },
+        {
+          "name": "Ticket",
+          "pattern": "Ticket/{TicketID}",
+          "target": "TicketDetail"
+        },
+        {
+          "name": "Assignments",
+          "pattern": "Assignments",
+          "target": [
+            "AssignmentList"
+          ]
+        },
+        {
+          "name": "Assignment",
+          "pattern": "Assignment/{TicketID}/{AssignmentID}",
+          "target": "AssignmentDetail"
+        },
+        {
+          "name": "Technicians",
+          "pattern": "technicians",
+          "target": "TechnicianList"
+        }
+      ],
+      "targets": {
+        "TicketList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "TicketList",
+          "viewName": "TicketList"
+        },
+        "TicketDetail": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "TicketDetail",
+          "viewName": "TicketDetail"
+        },
+        "AssignmentList": {
+          "viewName": "AssignmentList",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "AssignmentList"
+        },
+        "AssignmentDetail": {
+          "viewName": "AssignmentDetail",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "AssignmentDetail"
+        },
+        "TechnicianList": {
+          "viewName": "TechnicianList",
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "TechnicianList"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "z00165ws25.z00165ws25indassignment.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

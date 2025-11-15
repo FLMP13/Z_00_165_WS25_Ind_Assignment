@@ -1,0 +1,81 @@
+<mvc:View
+    controllerName="z00165ws25.z00165ws25indassignment.controller.AssignmentList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="AssignmentList"
+        title="Assignments"
+    >
+        <headerContent>
+            <Button
+                id="btnTechnicians"
+                text="Technicians"
+                type="Emphasized"
+                press=".onNavToTechnicians"
+            />
+        </headerContent>
+
+        <content>
+            <Table
+                id="tblAssignments"
+                mode="SingleSelectMaster"
+                items="{ path: '/Assignment' }"
+                itemPress=".onPress"
+            >
+                <columns>
+                    <Column id="columnTicket_">
+                        <Text
+                            id="textTicket_"
+                            text="Ticket"
+                        />
+                    </Column>
+                    <Column id="columnTechnician_">
+                        <Text
+                            id="textTechnician_"
+                            text="Technician"
+                        />
+                    </Column>
+                    <Column id="columnStart_">
+                        <Text
+                            id="textStart_"
+                            text="Start"
+                        />
+                    </Column>
+                    <Column id="columnEnd_">
+                        <Text
+                            id="textEnd_"
+                            text="End"
+                        />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        id="listItem_"
+                        type="Active"
+                        press=".onPress"
+                    >
+                        <cells>
+                            <Text
+                                id="textTicketID_"
+                                text="{TicketID}"
+                            />
+                            <Text
+                                id="textTechnicianID"
+                                text="{TechnicianName}"
+                            />
+                            <Text
+                                id="textPlannedStartTs"
+                                text="{PlannedStartTs}"
+                            />
+                            <Text
+                                id="textPlannedEndTs"
+                                text="{PlannedEndTs}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

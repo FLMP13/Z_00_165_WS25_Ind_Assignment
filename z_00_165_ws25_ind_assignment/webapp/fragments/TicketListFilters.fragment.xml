@@ -1,0 +1,81 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form">
+  <Dialog
+      id="dlgTicketFilters"
+      title="Filter &amp; Sort Tickets"
+      class="sapUiNoContentPadding">
+
+    <VBox class="sapUiMediumMargin">
+      <f:SimpleForm
+          editable="true"
+          layout="ResponsiveGridLayout"
+          width="32rem"
+          labelSpanL="4" labelSpanM="4" columnsL="1" columnsM="1">
+
+        <f:content>
+          <Label text="Asset"/>
+          <Select width="100%"
+                  selectedKey="{fl>/assetKey}"
+                  items="{
+                    path: 'fl>/assets'
+                  }">
+            <core:ListItem key="{fl>key}" text="{fl>text}" />
+          </Select>
+
+          <Label text="Location"/>
+          <Select width="100%"
+                  selectedKey="{fl>/locationKey}"
+                  items="{
+                    path: 'fl>/locations'
+                  }">
+            <core:ListItem key="{fl>key}" text="{fl>text}" />
+          </Select>
+
+          <Label text="Priority"/>
+          <Select width="100%"
+                  selectedKey="{fl>/priorityKey}">
+            <items>
+              <core:Item key=""  text="(All)"/>
+              <core:Item key="L" text="Low"/>
+              <core:Item key="M" text="Medium"/>
+              <core:Item key="H" text="High"/>
+            </items>
+          </Select>
+
+          <Label text="Status"/>
+          <Select width="100%"
+                  selectedKey="{fl>/statusKey}">
+            <items>
+              <core:Item key=""  text="(All)"/>
+              <core:Item key="O" text="Open"/>
+              <core:Item key="A" text="Assigned"/>
+              <core:Item key="R" text="Resolved"/>
+            </items>
+          </Select>
+
+          <Label text="Required Hours"/>
+          <SegmentedButton selectedKey="{fl>/hoursSort}">
+            <items>
+              <SegmentedButtonItem key=""     text="None"/>
+              <SegmentedButtonItem key="ASC"  text="Ascending"/>
+              <SegmentedButtonItem key="DESC" text="Descending"/>
+            </items>
+          </SegmentedButton>
+
+          <HBox justifyContent="End">
+            <Button text="Reset" type="Transparent" press=".onFilterReset"/>
+          </HBox>
+        </f:content>
+      </f:SimpleForm>
+    </VBox>
+
+    <beginButton>
+      <Button text="Apply" type="Emphasized" press=".onFilterApply"/>
+    </beginButton>
+    <endButton>
+      <Button text="Cancel" press=".onFilterCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

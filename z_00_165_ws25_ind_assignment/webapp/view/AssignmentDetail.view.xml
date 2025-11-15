@@ -1,0 +1,95 @@
+<mvc:View
+    controllerName="z00165ws25.z00165ws25indassignment.controller.AssignmentDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:smart="sap.ui.comp.smartfield"
+    xmlns:layout="sap.ui.layout.form"
+>
+    <Page
+        id="AssignmentDetail"
+        title="Assignment"
+    >
+        <headerContent>
+            <Button
+                id="btnSave"
+                text="Save"
+                type="Emphasized"
+                press=".onSave"
+            />
+            <Button
+                id="btnDelete"
+                text="Delete"
+                type="Negative"
+                icon="sap-icon://delete"
+                press=".onDelete"
+            />
+        </headerContent>
+        <content>
+            <layout:SimpleForm
+                id="sfAssignmentDetail"
+                editable="true"
+                layout="ResponsiveGridLayout"
+            >
+                <Label
+                    id="lblAssignment"
+                    text="Assignment"
+                />
+                <Input
+                    id="inputAssignmentID"
+                    value="{AssignmentID}"
+                    editable="false"
+                />
+                <Label
+                    id="lblTicket"
+                    text="Ticket"
+                />
+                <Input
+                    id="inputTicketID"
+                    value="{TicketID}"
+                    editable="false"
+                />
+                <Label
+                    id="lblTechnician"
+                    text="Technician"
+                />
+                <smart:SmartField
+                    id="smartFieldTechnicianID"
+                    value="{path:'TechnicianID'}"
+                />
+                <Label
+                    id="lblStart"
+                    text="Start"
+                />
+                <DateTimePicker
+                    id="dateTimePickerStart"
+                    value="{
+                            path: 'PlannedStartTs',
+                            type: 'sap.ui.model.odata.type.DateTimeOffset',
+                            constraints: { nullable: false }
+                        }"
+                />
+                <Label
+                    id="lblEnd"
+                    text="End"
+                />
+                <DateTimePicker
+                    id="dateTimePickerEnd"
+                    value="{
+                            path: 'PlannedEndTs',
+                            type: 'sap.ui.model.odata.type.DateTimeOffset',
+                            constraints: { nullable: false }
+                        }"
+                />
+                <Label
+                    id="lblNotes"
+                    text="Notes"
+                />
+                <TextArea
+                    id="textAreaNotes"
+                    value="{Notes}"
+                    rows="3"
+                />
+            </layout:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

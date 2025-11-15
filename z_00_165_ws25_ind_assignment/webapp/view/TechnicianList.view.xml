@@ -1,0 +1,75 @@
+<mvc:View
+    controllerName="z00165ws25.z00165ws25indassignment.controller.TechnicianList"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        title="Technicians"  
+    >
+        <content>
+            <Table
+                id="tblTech"
+                mode="SingleSelectMaster"
+                items="{ path: '/Technician' }"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Technicians" />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Add"
+                            icon="sap-icon://add"
+                            press=".onAdd"
+                        />
+                        <Button
+                            text="Edit"
+                            icon="sap-icon://edit"
+                            press=".onEdit"
+                        />
+                        <Button
+                            text="Delete"
+                            icon="sap-icon://delete"
+                            press=".onDelete"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="ID" />
+                    </Column>
+                    <Column>
+                        <Text text="First Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Last Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Top Skills" />
+                    </Column>
+                    <Column>
+                        <Text text="Phone" />
+                    </Column>
+                    <Column>
+                        <Text text="Email" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        type="Active"
+                        press=".onEdit"
+                    >
+                        <cells>
+                            <ObjectIdentifier title="{TechnicianID}" />
+                            <Text text="{FirstName}" />
+                            <Text text="{LastName}" />
+                            <Text text="{TopSkills}" />
+                            <Text text="{Phone}" />
+                            <Text text="{Email}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

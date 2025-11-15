@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enterprise Asset Maintenance</title>
+
+    <style>
+    html,
+    body,
+    body > div,
+    #container,
+    #container-uiarea {
+      height: 100%;
+      margin: 0;
+    }
+  </style>
+
+    <!-- UI5 bootstrap -->
+    <script
+      id="sap-ui-bootstrap"
+      src="resources/sap-ui-core.js"
+      data-sap-ui-theme="sap_fiori_3"
+      data-sap-ui-async="true"
+      data-sap-ui-compatVersion="edge"
+      data-sap-ui-frameOptions="trusted"
+      data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+      data-sap-ui-resourceroots='{
+        "z00165ws25.z00165ws25indassignment": "./",
+        "z00165ws25.app": "./" 
+      }'>
+    </script>
+  </head>
+
+  <body class="sapUiBody sapUiSizeCompact" id="content">
+    <!-- Component container -->
+    <div
+      data-sap-ui-component
+      data-name="z00165ws25.z00165ws25indassignment"
+      data-id="container"
+      data-settings='{"id":"z00165ws25.z00165ws25indassignment"}'
+      data-handle-validation="true">
+    </div>
+  </body>
+</html>

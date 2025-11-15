@@ -1,0 +1,294 @@
+<mvc:View
+    controllerName="z00165ws25.z00165ws25indassignment.controller.TicketDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:smart="sap.ui.comp.smartfield"
+>
+    <Page id="Ticket">
+        <headerContent>
+            <Button
+                id="Save"
+                type="Emphasized"
+                text="Save"
+                press=".onSave"
+            />
+            <Button
+                id="Delete"
+                text="Delete"
+                type="Negative"
+                icon="sap-icon://delete"
+                press=".onDeleteTicket"
+            />
+        </headerContent>
+        <content>
+            <f:SimpleForm
+                id="TicketForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                title="Ticket Details"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="2"
+                columnsL="2"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+                <f:content>
+                    <core:Title
+                        id="titleBasicInfo"
+                        text="Basic Information"
+                    />
+                    <Label
+                        id="labelTicket"
+                        text="Ticket"
+                    />
+                    <Input
+                        id="inputTicket"
+                        value="{TicketID}"
+                        editable="false"
+                    />
+
+                    <Label
+                        id="labelAsset"
+                        text="Asset"
+                    />
+                    <smart:SmartField
+                        id="smartFieldAsset"
+                        value="{AssetID}"
+                        textInEditModeSource="ValueList"
+                    >
+                        <smart:configuration>
+                            <smart:Configuration
+                                displayBehaviour="descriptionOnly"
+                            />
+                        </smart:configuration>
+                    </smart:SmartField>
+                    <Label text="Location" />
+                    <Input
+                        id="inputLocation"
+                        value="{aux>/location}"
+                        editable="false"
+                    />
+                    <Label
+                        id="labelDescription"
+                        text="Description"
+                    />
+                    <TextArea
+                        id="textAreaDescription"
+                        value="{Description}"
+                        rows="3"
+                        width="100%"
+                    />
+
+                    <core:Title
+                        id="titleStatus"
+                        text="Status Information"
+                    />
+                    <Label
+                        id="labelPriority"
+                        text="Priority"
+                    />
+                    <Select
+                        id="selectPriority"
+                        selectedKey="{Priority}"
+                    >
+                        <items>
+                            <core:Item
+                                id="priorityLow"
+                                key="L"
+                                text="Low"
+                            />
+                            <core:Item
+                                id="priorityMedium"
+                                key="M"
+                                text="Medium"
+                            />
+                            <core:Item
+                                id="priorityHigh"
+                                key="H"
+                                text="High"
+                            />
+                        </items>
+                    </Select>
+
+                    <Label
+                        id="labelStatus"
+                        text="Status"
+                    />
+                    <Select
+                        id="selectStatus"
+                        selectedKey="{Status}"
+                        enabled="false"
+                    >
+                        <items>
+                            <core:Item
+                                id="statusOpen"
+                                key="O"
+                                text="Open"
+                            />
+                            <core:Item
+                                id="statusAssigned"
+                                key="A"
+                                text="Assigned"
+                            />
+                            <core:Item
+                                id="statusResolved"
+                                key="R"
+                                text="Resolved"
+                            />
+                        </items>
+                    </Select>
+
+                    <core:Title
+                        id="titlePlanning"
+                        text="Planning Information"
+                    />
+
+                    <Label
+                        id="labelRequiredHours"
+                        text="Required Hours"
+                    />
+                    <StepInput
+                        id="stepInputRequiredHours"
+                        value="{
+                            path: 'RequiredHours',
+                            type: 'sap.ui.model.odata.type.Decimal',
+                            constraints: { precision: 5, scale: 2 },
+                            formatOptions: { groupingEnabled: false }   
+                        }"
+                        min="0.5"
+                        max="999"
+                        step="0.5"
+                        displayValuePrecision="1"
+                    />
+                </f:content>
+            </f:SimpleForm>
+
+            <Toolbar
+                id="toolbarAssignments"
+                design="Transparent"
+            >
+                <Title
+                    id="titleAssignments"
+                    text="Assignments"
+                />
+                <ToolbarSpacer id="toolbarSpacerAssignments" />
+                <Button
+                    id="AssignTech"
+                    text="Assign Technician"
+                    icon="sap-icon://add-process"
+                    press=".onAddAssignment"
+                />
+                <Button
+                    id="Save2"
+                    text="Save"
+                    press=".onSave"
+                />
+                <Button
+                    id="buttonDeleteAssignment"
+                    icon="sap-icon://delete"
+                    text="Delete"
+                    press=".onDeleteAssignment"
+                />
+            </Toolbar>
+
+            <Table
+                id="tblAssign"
+                items="{
+                    path:'to_Assignments',
+                    parameters: { select: 'AssignmentID,TechnicianID,TechnicianName,PlannedStartTs,PlannedEndTs,Notes' }
+                }"
+                mode="SingleSelectLeft"
+            >
+                <columns>
+                    <Column id="columnAssignment">
+                        <Text
+                            id="textAssignment"
+                            text="Assignment"
+                        />
+                    </Column>
+                    <Column id="columnTechnician">
+                        <Text
+                            id="textTechnician"
+                            text="Technician"
+                        />
+                    </Column>
+                    <Column id="columnStart">
+                        <Text
+                            id="textStart"
+                            text="Start"
+                        />
+                    </Column>
+                    <Column id="columnEnd">
+                        <Text
+                            id="textEnd"
+                            text="End"
+                        />
+                    </Column>
+                    <Column id="columnNotes">
+                        <Text
+                            id="textNotes"
+                            text="Notes"
+                        />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        id="listItemAssignment"
+                        type="Active"
+                        press=".onPressAssignment"
+                    >
+                        <cells>
+                            <Text
+                                id="textAssignmentId"
+                                text="{AssignmentID}"
+                            />
+                            <smart:SmartField
+                                id="smartFieldTechnician"
+                                value="{TechnicianID}"
+                                textInEditModeSource="ValueList"
+                            >
+                                <smart:configuration>
+                                    <smart:Configuration
+                                        displayBehaviour="descriptionOnly"
+                                    />
+                                </smart:configuration>
+                            </smart:SmartField>
+                            <DateTimePicker
+                                id="dateTimePickerAssignmentStart"
+                                value="{
+                                    path: 'PlannedStartTs',
+                                    type: 'sap.ui.model.odata.type.DateTimeOffset',
+                                    constraints: { nullable: false }
+                                }"
+                                displayFormat="short"
+                            />
+                            <DateTimePicker
+                                id="dateTimePickerAssignmentEnd"
+                                value="{
+                                    path: 'PlannedEndTs',
+                                    type: 'sap.ui.model.odata.type.DateTimeOffset',
+                                    constraints: { nullable: false }
+                                }"
+                                displayFormat="short"
+                            />
+                            <Input
+                                id="inputNotes"
+                                value="{Notes}"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

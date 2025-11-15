@@ -1,0 +1,97 @@
+<m:Dialog
+    xmlns="sap.ui.core"
+    xmlns:m="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    title="Create Ticket"
+    class="sapUiNoContentPadding"
+    afterClose=".onCreateDialogAfterClose"
+>
+    <m:VBox class="sapUiSmallMargin">
+        <f:SimpleForm
+            editable="true"
+            layout="ResponsiveGridLayout"
+            width="30rem"
+            labelSpanL="4"
+            labelSpanM="4"
+            columnsL="1"
+            columnsM="1"
+        >
+            <f:content>
+                <m:Label text="Asset" />
+                <m:ComboBox
+                    id="assetSelect"
+                    width="100%"
+                    placeholder="Please select an asset"
+                    selectedKey="{createTicket>/AssetID, mode:'TwoWay'}"
+                    change=".onAssetChange"
+                    items="{
+                    path: '/Asset',
+                    parameters: { select: 'AssetID,MachineName' }
+                  }"
+                >
+                    <core:Item
+                        id="assetSelectItem"
+                        xmlns:core="sap.ui.core"
+                        key="{AssetID}"
+                        text="{= ${AssetID} + ' — ' + (${MachineName} || '') }"
+                    />
+                </m:ComboBox>
+                <m:Label text="Location" />
+                <m:Input
+                    id="inputLocation2"
+                    value="{createTicket>/createTicket/Location}"
+                    editable="false"
+                />
+                <m:Label text="Description" />
+                <m:Input
+                    value="{ path: 'createTicket>/createTicket/Description'}"
+                    placeholder="Please type a description"
+                    valueLiveUpdate="true"
+                />
+
+                <m:Label text="Priority" />
+                <m:Select
+                    selectedKey="{ path: 'createTicket>/createTicket/Priority'}"
+                >
+                    <m:items>
+                        <Item
+                            key="L"
+                            text="Low"
+                        />
+                        <Item
+                            key="M"
+                            text="Medium"
+                        />
+                        <Item
+                            key="H"
+                            text="High"
+                        />
+                    </m:items>
+                </m:Select>
+
+                <m:Label text="Required Hours" />
+                <m:StepInput
+                    value="{path: 'createTicket>/createTicket/RequiredHours'}"
+                    min="0.25"
+                    step="0.25"
+                    width="10rem"
+                    displayValuePrecision="2"
+                />
+            </f:content>
+        </f:SimpleForm>
+    </m:VBox>
+
+    <m:endButton>
+        <m:Button
+            text="Cancel"
+            press=".onCreateCancel"
+        />
+    </m:endButton>
+    <m:beginButton>
+        <m:Button
+            type="Emphasized"
+            text="Create"
+            press=".onCreateSave"
+        />
+    </m:beginButton>
+</m:Dialog>

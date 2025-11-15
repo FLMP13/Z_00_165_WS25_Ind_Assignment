@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: z00165ws25.z00165ws25indassignment
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          url: https://s40lp1.ucc.cit.tum.de
+          client: '300'
+          auth: basic
+          Credentials:
+            username: env:S40_USERNAME
+            password: env:S40_PASSWORD
+        app:
+          name: Z_00_165_WS25
+          package: Z_00_165_WS25_INDIV_ASSIGNMENT
+          transport: S40K912070
+        exclude:
+          - /test/
